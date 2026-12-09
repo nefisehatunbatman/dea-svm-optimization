@@ -1,0 +1,22 @@
+# Python sanal ortamları
+.venv/
+venv/
+env/
+.env/
+ENV/
+
+# Python önbellekleri ve derlenmiş dosyalar
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Geçici dosyalar ve editör yedekleri
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+~$*
