@@ -1,4 +1,4 @@
-"""DE/rand/1/bin için yapılandırma, popülasyon, fitness ve mutasyon işlemleri."""
+"""NumPy ile sıfırdan geliştirilmiş DE/rand/1/bin minimizasyon algoritması."""
 
 from collections.abc import Callable, Sequence
 from numbers import Integral, Real
@@ -10,9 +10,9 @@ from numpy.typing import NDArray
 class DiferansiyelEvrim:
     """Minimizasyon için genel amaçlı Diferansiyel Evrim sınıfı.
 
-    Küçük fitness değerleri daha iyi çözümleri temsil eder. Bu aşamada
-    popülasyon oluşturma, fitness hesaplama ve DE/rand/1 mutasyonu desteklenir.
-    Çaprazlama, seçim ve ana optimizasyon döngüsü henüz uygulanmamıştır.
+    Küçük fitness değerleri daha iyi çözümleri temsil eder. Her nesilde
+    mutasyonlar neslin başlangıç popülasyonundan üretilir; popülasyon ancak
+    tüm deneme bireyleri değerlendirildikten sonra güncellenir.
     """
 
     def __init__(
@@ -95,6 +95,7 @@ class DiferansiyelEvrim:
         self.random_seed = int(random_seed)
         self.rng = np.random.default_rng(self.random_seed)
         self.population: NDArray[np.float64] | None = None
+        self.function_evaluations: int = 0
 
     def initialize_population(self) -> NDArray[np.float64]:
         """Uniform dağılımla başlangıç popülasyonunu üretir, saklar ve döndürür.
@@ -110,6 +111,22 @@ class DiferansiyelEvrim:
             size=(self.population_size, self.dimension),
         )
         return self.population
+
+    def _evaluate_individual(self, individual: NDArray[np.float64]) -> float:
+        """Amaç fonksiyonunu çağırır, çağrıyı sayar ve sonlu fitness döndürür.
+
+        Amaç fonksiyonuna bir kopya verilir. Başarısız değerlendirme girişimleri
+        de sayılır. Gerçek sayı olmayan sonuçlarda TypeError, NaN veya sonsuz
+        sonuçlarda ValueError oluşur.
+        """
+        self.function_evaluations += 1
+        fitness = self.objective_function(individual.copy())
+        if isinstance(fitness, (bool, np.bool_)) or not isinstance(fitness, Real):
+            raise TypeError("Fitness değeri tek bir gerçek sayı olmalıdır.")
+        fitness = float(fitness)
+        if not np.isfinite(fitness):
+            raise ValueError("Fitness değeri sonlu olmalıdır.")
+        return fitness
 
     def evaluate_population(self) -> NDArray[np.float64]:
         """Her bireyin amaç değerini hesaplayıp tek boyutlu dizi döndürür.
@@ -131,14 +148,7 @@ class DiferansiyelEvrim:
 
         fitness_values = np.empty(self.population_size, dtype=np.float64)
         for index, individual in enumerate(self.population):
-            fitness = self.objective_function(individual.copy())
-            if isinstance(fitness, (bool, np.bool_)) or not isinstance(fitness, Real):
-                raise TypeError(
-                    f"{index}. bireyin fitness değeri tek bir gerçek sayı olmalıdır."
-                )
-            fitness_values[index] = fitness
-            if not np.isfinite(fitness_values[index]):
-                raise ValueError(f"{index}. bireyin fitness değeri sonlu olmalıdır.")
+            fitness_values[index] = self._evaluate_individual(individual)
 
         return fitness_values
 
@@ -173,3 +183,103 @@ class DiferansiyelEvrim:
             self.population[r2] - self.population[r3]
         )
         return np.clip(mutant, self.bounds[:, 0], self.bounds[:, 1])
+
+    def crossover(
+        self,
+        target: NDArray[np.float64],
+        mutant: NDArray[np.float64],
+    ) -> NDArray[np.float64]:
+        """Binomial çaprazlama ile hedef ve mutanttan deneme vektörü oluşturur.
+
+        Her boyutta CR olasılığıyla mutantın değeri alınır. Rastgele seçilen
+        j_rand boyutu, CR sıfır olsa bile mutlaka mutanttan alınır. Girdiler
+        değiştirilmez. Vektörler (dimension,) boyutunda ve sonlu olmalıdır.
+        """
+        if target.shape != (self.dimension,) or mutant.shape != (self.dimension,):
+            raise ValueError("Vektörler (dimension,) boyutunda olmalıdır.")
+        if not np.all(np.isfinite(target)) or not np.all(np.isfinite(mutant)):
+            raise ValueError("Vektörlerin tüm değerleri sonlu olmalıdır.")
+
+        j_rand = self.rng.integers(self.dimension)
+        crossover_mask = self.rng.random(self.dimension) < self.crossover_rate
+        crossover_mask[j_rand] = True
+        return np.where(crossover_mask, mutant, target)
+
+    def select(
+        self,
+        target: NDArray[np.float64],
+        trial: NDArray[np.float64],
+        target_fitness: float,
+        trial_fitness: float,
+    ) -> tuple[NDArray[np.float64], float]:
+        """Minimizasyona göre birey seçer; kopyasını ve fitness değerini döndürür.
+
+        Önceden hesaplanmış sonlu fitness değerleri kullanılır; amaç fonksiyonu
+        çağrılmaz. Deneme bireyi daha düşük veya eşit fitness değerine sahipse
+        seçilir. Aksi durumda hedef birey korunur. Girdiler değiştirilmez.
+        """
+        if not np.isfinite(target_fitness) or not np.isfinite(trial_fitness):
+            raise ValueError("Seçimde kullanılan fitness değerleri sonlu olmalıdır.")
+        if trial_fitness <= target_fitness:
+            return trial.copy(), float(trial_fitness)
+        return target.copy(), float(target_fitness)
+
+    def optimize(
+        self,
+    ) -> tuple[NDArray[np.float64], float, dict[str, list[float]], int]:
+        """DE/rand/1/bin ile max_iterations nesil boyunca minimizasyon yapar.
+
+        Her çağrıda yeni popülasyon oluşturulur; değerlendirme sayacı ve geçmiş
+        sıfırdan başlar. Rastgele sayı üreteci mevcut durumundan devam eder.
+        Aynı tohumla oluşturulan ayrı nesneler aynı çağrı sırasıyla aynı sonucu
+        üretir.
+
+        Tüm mutasyonlar neslin başlangıç popülasyonunu kullanır. Yeni bireyler
+        ayrı bir dizide tutulur ve nesil sonunda birlikte uygulanır. Hedeflerin
+        fitness değerleri saklanır; yalnızca deneme bireyleri değerlendirilir.
+
+        Returns:
+            Sırasıyla en iyi bireyin kopyası, en iyi fitness, iterasyon geçmişi
+            ve bu optimizasyonun amaç fonksiyonu değerlendirme sayısı.
+            Geçmişte best_fitness ve mean_fitness listeleri bulunur. İndeks 0
+            başlangıç popülasyonunu, indeks k tamamlanan k. iterasyonu gösterir.
+            Her liste max_iterations + 1 eleman içerir. Başarıyla tamamlanan
+            koşuda değerlendirme sayısı population_size * (max_iterations + 1)
+            olur.
+        """
+        self.function_evaluations = 0
+        population = self.initialize_population()
+        fitness_values = self.evaluate_population()
+        history: dict[str, list[float]] = {
+            "best_fitness": [float(np.min(fitness_values))],
+            "mean_fitness": [float(np.mean(fitness_values))],
+        }
+
+        for _ in range(self.max_iterations):
+            next_population = np.empty_like(population)
+            next_fitness = np.empty_like(fitness_values)
+
+            for target_index in range(self.population_size):
+                target = population[target_index]
+                mutant = self.mutate(target_index)
+                trial = self.crossover(target, mutant)
+                trial_fitness = self._evaluate_individual(trial)
+                selected, selected_fitness = self.select(
+                    target, trial, float(fitness_values[target_index]), trial_fitness
+                )
+                next_population[target_index] = selected
+                next_fitness[target_index] = selected_fitness
+
+            self.population = next_population
+            population = next_population
+            fitness_values = next_fitness
+            history["best_fitness"].append(float(np.min(fitness_values)))
+            history["mean_fitness"].append(float(np.mean(fitness_values)))
+
+        best_index = int(np.argmin(fitness_values))
+        return (
+            population[best_index].copy(),
+            float(fitness_values[best_index]),
+            history,
+            self.function_evaluations,
+        )
