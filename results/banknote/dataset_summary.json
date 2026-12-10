@@ -1,0 +1,36 @@
+{
+  "dataset": "Banknote Authentication",
+  "creator": "Volker Lohweg (2012)",
+  "source": "https://archive.ics.uci.edu/dataset/267/banknote+authentication",
+  "source_file": "https://archive.ics.uci.edu/ml/machine-learning-databases/00267/data_banknote_authentication.txt",
+  "doi": "10.24432/C55P57",
+  "license": "CC BY 4.0",
+  "label_mapping_source": "https://jamesmccaffreyblog.com/2020/08/18/in-the-banknote-authentication-dataset-class-0-is-genuine-authentic/",
+  "sample_count": 1372,
+  "feature_count": 4,
+  "feature_names": [
+    "variance",
+    "skewness",
+    "curtosis",
+    "entropy"
+  ],
+  "missing_value_count": 0,
+  "missing_values_by_feature": {
+    "variance": 0,
+    "skewness": 0,
+    "curtosis": 0,
+    "entropy": 0
+  },
+  "class_distribution": [
+    {
+      "label": 0,
+      "name": "Gerçek banknot",
+      "count": 762
+    },
+    {
+      "label": 1,
+      "name": "Sahte banknot",
+      "count": 610
+    }
+  ]
+}

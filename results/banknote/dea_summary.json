@@ -1,0 +1,38 @@
+{
+  "dimension": 4,
+  "bounds": [
+    [
+      -2.0,
+      3.0
+    ],
+    [
+      -4.0,
+      1.0
+    ],
+    [
+      0.0,
+      4.0
+    ],
+    [
+      0.5,
+      5.0
+    ]
+  ],
+  "population_size": 30,
+  "mutation_factor": 0.8,
+  "crossover_rate": 0.9,
+  "random_seed": 42,
+  "iterations": 100,
+  "function_evaluations": 3030,
+  "initial_fitness": 0.0,
+  "best_fitness": 0.0,
+  "best_cv_f1_mean": 1.0,
+  "best_individual": [
+    3.0,
+    0.899250018219675,
+    1.9010657556166741,
+    0.9850028653655878
+  ],
+  "optimization_seconds": 331.6040750000393,
+  "log_zero_handling": "Sıfır fitness logaritmik grafikte maskelenir; CSV değeri korunur."
+}
