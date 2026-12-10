@@ -23,7 +23,8 @@
       39
     ]
   ],
-  "training_seconds": 0.005819300014991313,
+  "training_seconds": 0.006801599985919893,
+  "optimization_seconds": 0.0,
   "cv_f1_mean": 0.9609865990024022,
   "cv_f1_std": 0.008202524551695465
 }
