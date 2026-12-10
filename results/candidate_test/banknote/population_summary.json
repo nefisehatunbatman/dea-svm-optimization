@@ -1,0 +1,31 @@
+{
+  "population_size": 30,
+  "random_seed": 42,
+  "function_evaluations": 30,
+  "best": {
+    "individual": 26,
+    "fitness": 0.0,
+    "cv_f1_mean": 1.0
+  },
+  "worst": {
+    "individual": 22,
+    "fitness": 0.38423019324999985,
+    "cv_f1_mean": 0.6157698067500001
+  },
+  "mean_fitness": 0.0806747133504402,
+  "mean_cv_f1": 0.9193252866495598,
+  "distance_matrix": {
+    "shape": [
+      30,
+      30
+    ],
+    "symmetric": true,
+    "zero_diagonal": true,
+    "within_unit_interval": true,
+    "pair_count": 435,
+    "pairwise_min": 0.020799125742696406,
+    "pairwise_max": 0.8018625831151565,
+    "pairwise_mean": 0.4356003880913246,
+    "note": "Gower tipi uzaklık çözüm temsilindeki farklılığı ölçer ve popülasyon çeşitliliğini incelemek için kullanılır. Linear kernel için gamma SVM davranışını etkilemez, ancak temsil uzaklığına katkı verir. Uzaklık matrisi amaç fonksiyonuna girmez."
+  }
+}
