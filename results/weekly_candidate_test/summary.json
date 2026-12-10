@@ -1,0 +1,263 @@
+{
+  "vector_columns": [
+    "log10_C",
+    "log10_gamma",
+    "kernel_code",
+    "positive_class_weight"
+  ],
+  "bounds": [
+    [
+      -2.0,
+      3.0
+    ],
+    [
+      -4.0,
+      1.0
+    ],
+    [
+      0.0,
+      4.0
+    ],
+    [
+      0.5,
+      5.0
+    ]
+  ],
+  "random_state": 42,
+  "test_size": 0.2,
+  "cv_folds": 5,
+  "evaluations_per_candidate": 5,
+  "candidate_results": [
+    {
+      "dataset": "Breast Cancer Wisconsin",
+      "candidate": "A",
+      "log10_C": -1.0,
+      "log10_gamma": -2.0,
+      "kernel_code": 1.5,
+      "positive_class_weight": 2.5,
+      "C": 0.1,
+      "gamma": 0.01,
+      "kernel": "rbf",
+      "class_weight_0": 1.0,
+      "class_weight_1": 2.5,
+      "degree": 3,
+      "coef0": 0.0,
+      "fold_1_f1": 0.9696969696969697,
+      "fold_2_f1": 0.9577464788732394,
+      "fold_3_f1": 0.9142857142857143,
+      "fold_4_f1": 0.9253731343283582,
+      "fold_5_f1": 0.9411764705882353,
+      "mean_f1": 0.9416557535545034,
+      "fitness": 0.05834424644549663,
+      "run_1_seconds": 0.04640849999850616,
+      "run_2_seconds": 0.058971299964468926,
+      "run_3_seconds": 0.048509799991734326,
+      "run_4_seconds": 0.04765110003063455,
+      "run_5_seconds": 0.046964399982243776,
+      "mean_seconds": 0.049701019993517545,
+      "mean_milliseconds": 49.70101999351755
+    },
+    {
+      "dataset": "Breast Cancer Wisconsin",
+      "candidate": "B",
+      "log10_C": 0.0,
+      "log10_gamma": -2.0,
+      "kernel_code": 1.5,
+      "positive_class_weight": 1.0,
+      "C": 1.0,
+      "gamma": 0.01,
+      "kernel": "rbf",
+      "class_weight_0": 1.0,
+      "class_weight_1": 1.0,
+      "degree": 3,
+      "coef0": 0.0,
+      "fold_1_f1": 0.9375,
+      "fold_2_f1": 0.9565217391304348,
+      "fold_3_f1": 0.9375,
+      "fold_4_f1": 0.9538461538461539,
+      "fold_5_f1": 0.9696969696969697,
+      "mean_f1": 0.9510129725347116,
+      "fitness": 0.04898702746528838,
+      "run_1_seconds": 0.039612900000065565,
+      "run_2_seconds": 0.03371380001772195,
+      "run_3_seconds": 0.036175599962007254,
+      "run_4_seconds": 0.03533630003221333,
+      "run_5_seconds": 0.03278289997251704,
+      "mean_seconds": 0.035524299996905026,
+      "mean_milliseconds": 35.52429999690503
+    },
+    {
+      "dataset": "Breast Cancer Wisconsin",
+      "candidate": "C",
+      "log10_C": -1.0,
+      "log10_gamma": -1.0,
+      "kernel_code": 2.5,
+      "positive_class_weight": 2.5,
+      "C": 0.1,
+      "gamma": 0.1,
+      "kernel": "poly",
+      "class_weight_0": 1.0,
+      "class_weight_1": 2.5,
+      "degree": 3,
+      "coef0": 0.0,
+      "fold_1_f1": 0.9696969696969697,
+      "fold_2_f1": 0.9705882352941176,
+      "fold_3_f1": 0.9538461538461539,
+      "fold_4_f1": 0.9552238805970149,
+      "fold_5_f1": 0.9850746268656716,
+      "mean_f1": 0.9668859732599856,
+      "fitness": 0.0331140267400144,
+      "run_1_seconds": 0.03403810004238039,
+      "run_2_seconds": 0.0343525999924168,
+      "run_3_seconds": 0.034566599992103875,
+      "run_4_seconds": 0.030885699961800128,
+      "run_5_seconds": 0.03226200002245605,
+      "mean_seconds": 0.03322100000223145,
+      "mean_milliseconds": 33.22100000223145
+    },
+    {
+      "dataset": "Banknote Authentication",
+      "candidate": "A",
+      "log10_C": -1.0,
+      "log10_gamma": -2.0,
+      "kernel_code": 1.5,
+      "positive_class_weight": 2.5,
+      "C": 0.1,
+      "gamma": 0.01,
+      "kernel": "rbf",
+      "class_weight_0": 1.0,
+      "class_weight_1": 2.5,
+      "degree": 3,
+      "coef0": 0.0,
+      "fold_1_f1": 0.875,
+      "fold_2_f1": 0.9116279069767442,
+      "fold_3_f1": 0.9032258064516129,
+      "fold_4_f1": 0.9371980676328503,
+      "fold_5_f1": 0.9371980676328503,
+      "mean_f1": 0.9128499697388115,
+      "fitness": 0.0871500302611885,
+      "run_1_seconds": 0.20343960000900552,
+      "run_2_seconds": 0.1914280999917537,
+      "run_3_seconds": 0.19299569999566302,
+      "run_4_seconds": 0.20043570001143962,
+      "run_5_seconds": 0.18781249999301508,
+      "mean_seconds": 0.1952223200001754,
+      "mean_milliseconds": 195.2223200001754
+    },
+    {
+      "dataset": "Banknote Authentication",
+      "candidate": "B",
+      "log10_C": 0.0,
+      "log10_gamma": -2.0,
+      "kernel_code": 1.5,
+      "positive_class_weight": 1.0,
+      "C": 1.0,
+      "gamma": 0.01,
+      "kernel": "rbf",
+      "class_weight_0": 1.0,
+      "class_weight_1": 1.0,
+      "degree": 3,
+      "coef0": 0.0,
+      "fold_1_f1": 0.9702970297029703,
+      "fold_2_f1": 0.9751243781094527,
+      "fold_3_f1": 0.98,
+      "fold_4_f1": 0.9748743718592965,
+      "fold_5_f1": 0.9847715736040609,
+      "mean_f1": 0.9770134706551561,
+      "fitness": 0.02298652934484391,
+      "run_1_seconds": 0.09258479997515678,
+      "run_2_seconds": 0.0998189999954775,
+      "run_3_seconds": 0.1141226000036113,
+      "run_4_seconds": 0.12095150002278388,
+      "run_5_seconds": 0.09833479998633265,
+      "mean_seconds": 0.10516253999667242,
+      "mean_milliseconds": 105.16253999667242
+    },
+    {
+      "dataset": "Banknote Authentication",
+      "candidate": "C",
+      "log10_C": -1.0,
+      "log10_gamma": -1.0,
+      "kernel_code": 2.5,
+      "positive_class_weight": 2.5,
+      "C": 0.1,
+      "gamma": 0.1,
+      "kernel": "poly",
+      "class_weight_0": 1.0,
+      "class_weight_1": 2.5,
+      "degree": 3,
+      "coef0": 0.0,
+      "fold_1_f1": 0.6468646864686468,
+      "fold_2_f1": 0.6577181208053692,
+      "fold_3_f1": 0.6555183946488294,
+      "fold_4_f1": 0.6621160409556314,
+      "fold_5_f1": 0.6488294314381271,
+      "mean_f1": 0.6542093348633208,
+      "fitness": 0.3457906651366792,
+      "run_1_seconds": 0.12267090001842007,
+      "run_2_seconds": 0.11573359998874366,
+      "run_3_seconds": 0.11684279999462888,
+      "run_4_seconds": 0.12671510002110153,
+      "run_5_seconds": 0.1098403999931179,
+      "mean_seconds": 0.11836056000320241,
+      "mean_milliseconds": 118.36056000320241
+    }
+  ],
+  "distance_matrix": {
+    "candidates": [
+      "A",
+      "B",
+      "C"
+    ],
+    "values": [
+      [
+        0.0,
+        0.13333333333333333,
+        0.3
+      ],
+      [
+        0.13333333333333333,
+        0.0,
+        0.43333333333333335
+      ],
+      [
+        0.3,
+        0.43333333333333335,
+        0.0
+      ]
+    ]
+  },
+  "distance_example": {
+    "candidates": [
+      "A",
+      "C"
+    ],
+    "numeric_columns": [
+      "log10_C",
+      "log10_gamma",
+      "positive_class_weight"
+    ],
+    "normalized_A": [
+      0.2,
+      0.4,
+      0.4444444444444444
+    ],
+    "normalized_C": [
+      0.2,
+      0.6,
+      0.4444444444444444
+    ],
+    "absolute_differences": [
+      0.0,
+      0.19999999999999996,
+      0.0
+    ],
+    "kernels": [
+      "rbf",
+      "poly"
+    ],
+    "kernel_difference": 1,
+    "divisor": 4,
+    "distance": 0.3
+  }
+}
