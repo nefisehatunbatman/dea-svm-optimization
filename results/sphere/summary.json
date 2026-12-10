@@ -1,0 +1,39 @@
+{
+  "objective_function": "Sphere",
+  "dimension": 4,
+  "bounds": [
+    [
+      -5.12,
+      5.12
+    ],
+    [
+      -5.12,
+      5.12
+    ],
+    [
+      -5.12,
+      5.12
+    ],
+    [
+      -5.12,
+      5.12
+    ]
+  ],
+  "population_size": 30,
+  "mutation_factor": 0.8,
+  "crossover_rate": 0.9,
+  "random_seed": 42,
+  "iterations": 100,
+  "initial_fitness": 6.601921512272741,
+  "final_fitness": 1.2488695310919833e-06,
+  "best_individual": [
+    -0.0008687621192386306,
+    1.253198057769747e-05,
+    -0.0005261645489712734,
+    0.000465956787842653
+  ],
+  "theoretical_minimum": 0.0,
+  "improvement_percent": 99.99998108324176,
+  "function_evaluations": 3030,
+  "elapsed_seconds": 0.2074558000313118
+}
